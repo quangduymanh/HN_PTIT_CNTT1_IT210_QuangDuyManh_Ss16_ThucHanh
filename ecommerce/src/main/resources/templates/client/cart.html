@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h2>🛍️ Giỏ hàng của bạn</h2>
+
+    <div th:if="${error}" class="alert alert-danger fw-bold" th:text="${error}"></div>
+
+    <div th:if="${#lists.isEmpty(items)}" class="alert alert-info">
+        Giỏ hàng trống. <a th:href="@{/home}">Tiếp tục mua sắm</a>
+    </div>
+
+    <table class="table" th:if="${!#lists.isEmpty(items)}">
+        <thead class="table-dark">
+        <tr><th>Ảnh</th><th>Tên</th><th>Giá</th><th>Số lượng</th><th>Tạm tính</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr th:each="it : ${items}">
+            <td><img th:if="${it.image}" th:src="@{'/uploads/' + ${it.image}}"
+                     style="width:60px;height:60px;object-fit:cover"></td>
+            <td th:text="${it.name}"></td>
+            <td th:text="${it.price} + ' đ'"></td>
+            <td>
+                <form th:action="@{/cart/update}" method="post" class="d-flex">
+                    <input type="hidden" name="productId" th:value="${it.productId}">
+                    <input type="number" name="quantity" th:value="${it.quantity}"
+                           min="0" class="form-control" style="width:80px">
+                    <button class="btn btn-sm btn-primary ms-2">Cập nhật</button>
+                </form>
+            </td>
+            <td th:text="${it.subtotal} + ' đ'"></td>
+            <td>
+                <a th:href="@{'/cart/remove/' + ${it.productId}}" class="btn btn-sm btn-danger">Xoá</a>
+            </td>
+        </tr>
+        </tbody>
+        <tfoot>
+        <tr><th colspan="4" class="text-end">Tổng cộng:</th>
+            <th th:text="${total} + ' đ'" colspan="2"></th></tr>
+        </tfoot>
+    </table>
+
+    <a th:href="@{/home}" class="btn btn-secondary">← Tiếp tục mua sắm</a>
+    <a th:href="@{/checkout}" class="btn btn-success"
+       th:if="${!#lists.isEmpty(items)}">✅ Thanh toán</a>
+</div>
+</body>
+</html>

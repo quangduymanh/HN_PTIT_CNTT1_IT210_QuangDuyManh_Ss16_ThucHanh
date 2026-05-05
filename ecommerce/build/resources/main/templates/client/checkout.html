@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thanh toán</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h2>💳 Thanh toán</h2>
+
+    <div class="row">
+        <div class="col-md-7">
+            <h4>Thông tin giao hàng</h4>
+            <form th:action="@{/checkout}" th:object="${checkoutForm}" method="post">
+                <div class="mb-3"><label>Họ tên</label>
+                    <input th:field="*{customerName}" class="form-control">
+                    <span style="color:red" th:if="${#fields.hasErrors('customerName')}" th:errors="*{customerName}"></span>
+                </div>
+                <div class="mb-3"><label>Email</label>
+                    <input th:field="*{email}" class="form-control">
+                    <span style="color:red" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+                </div>
+                <div class="mb-3"><label>Điện thoại</label>
+                    <input th:field="*{phone}" class="form-control">
+                    <span style="color:red" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></span>
+                </div>
+                <div class="mb-3"><label>Địa chỉ</label>
+                    <textarea th:field="*{address}" class="form-control"></textarea>
+                    <span style="color:red" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></span>
+                </div>
+                <button class="btn btn-success btn-lg">✅ Xác nhận đặt hàng</button>
+                <a th:href="@{/cart}" class="btn btn-secondary">← Giỏ hàng</a>
+            </form>
+        </div>
+
+        <div class="col-md-5">
+            <h4>Đơn hàng</h4>
+            <table class="table">
+                <tr th:each="it : ${items}">
+                    <td th:text="${it.name}"></td>
+                    <td th:text="${it.quantity}"></td>
+                    <td th:text="${it.subtotal} + ' đ'"></td>
+                </tr>
+                <tr class="table-warning"><th colspan="2">Tổng:</th>
+                    <th th:text="${total} + ' đ'"></th></tr>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>
